@@ -1,6 +1,7 @@
 ---
 name: install-frappe-app
 description: Add Frappe apps such as ERPNext, HRMS, CRM, Helpdesk, LMS, Payments or a custom Git app to an existing bench, then install them on the site the user picks. Asks which app first, downloads it on the branch that matches V15 or V16, then asks which site. Use when the user says "install app", "install erpnext", "install hrms", "add an app to my site", "get-app", or wants more apps after installing Frappe.
+license: MIT
 ---
 
 # Install Frappe apps
