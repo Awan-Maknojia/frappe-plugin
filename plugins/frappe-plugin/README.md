@@ -1,6 +1,6 @@
 # Frappe Plugin
 
-Nine skills for Frappe / ERPNext v15 and v16 on Ubuntu or Debian.
+Twelve skills for Frappe / ERPNext v15 and v16 on Ubuntu or Debian.
 
 | Skill | Say |
 | --- | --- |
@@ -13,6 +13,9 @@ Nine skills for Frappe / ERPNext v15 and v16 on Ubuntu or Debian.
 | frappe-update | "update bench" |
 | frappe-fix | paste an error, or "site not opening" |
 | frappe-user-guide | "make a user guide" |
+| frappe-documentation | "explain this module" (PDF with your letterhead) |
+| frappe-security | "security check" |
+| frappe-speed | "this report is slow" |
 
 ## Install
 

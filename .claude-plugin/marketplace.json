@@ -8,7 +8,7 @@
     {
       "name": "frappe-plugin",
       "source": "./plugins/frappe-plugin",
-      "description": "Install, build, test, back up, update, fix and document Frappe / ERPNext on v15 and v16"
+      "description": "Install, build, test, secure, speed up, back up, update, fix and document Frappe / ERPNext on v15 and v16"
     }
   ]
 }
