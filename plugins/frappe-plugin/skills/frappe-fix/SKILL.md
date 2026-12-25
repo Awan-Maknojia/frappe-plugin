@@ -1,6 +1,7 @@
 ---
 name: frappe-fix
 description: Find and fix what is wrong with a Frappe / ERPNext bench, site or custom app - error messages and tracebacks, site not opening, blank page, 404/500/502/503, bench start failing, login problems, migrate failing, jobs or emails not running, button or script not working. Use when the user pastes a Frappe error, or says "site not opening", "not working", "error", "fix this", "bench problem". v15 and v16.
+license: MIT
 ---
 
 # Fix a Frappe problem
