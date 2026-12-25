@@ -1,6 +1,7 @@
 ---
 name: frappe-code
 description: Write or change Frappe Framework / ERPNext / HRMS code so it reads like the Frappe codebase itself - DocTypes, controllers, client scripts, whitelisted methods, permissions, hooks, overrides, reports, patches, background jobs - on v15 and v16. Use for any code task inside a bench or a custom Frappe app, and for reviewing such code.
+license: MIT
 ---
 
 # Writing Frappe code like Frappe
