@@ -1,6 +1,7 @@
 ---
 name: frappe-backup
 description: Back up Frappe / ERPNext sites with their files into a safe dated folder, check that every backup can really be read, and restore one into a test site or the real site. Use when the user says "backup", "backup my site", "backup all sites", "restore", "is my backup good", "schedule backups", or before any update, migration, app install or risky change. v15 and v16.
+license: MIT
 ---
 
 # Back up and restore Frappe sites
