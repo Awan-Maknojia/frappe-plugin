@@ -1,6 +1,7 @@
 ---
 name: frappe-load-test
 description: Simulate up to 1000 or more real Frappe users creating, opening, updating, listing and submitting documents at the same time, and prove that nothing is lost, duplicated, overwritten or visible to the wrong person. Use when asked for load, stress, concurrency, race condition or "1000 users" testing of a Frappe / ERPNext app. v15 and v16.
+license: MIT
 ---
 
 # 1000 users on a Frappe app
