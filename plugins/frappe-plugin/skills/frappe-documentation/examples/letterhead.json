@@ -1,0 +1,8 @@
+{
+  "company": "Example Hospital",
+  "tagline": "Sample letterhead, replace with your own",
+  "logo": "logo.svg",
+  "address": ["1 Sample Street, Sample City", "Phone 000 000 000", "info@example.com"],
+  "footer": ["Example Hospital | www.example.com", "For internal use"],
+  "color": "#1f4e79"
+}

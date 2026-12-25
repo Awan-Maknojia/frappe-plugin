@@ -1,0 +1,47 @@
+<h1>Lab Desk</h1>
+<p class="sub">Module description, version 0.0.1, 25 December 2026</p>
+<h2>In short</h2>
+<p>Lab Desk is for asking the laboratory for tests and for recording what was collected. Lab users write a request, and the lab manager records the samples as they come in. The person who asked and the lab manager can see how much of a request is done. Nothing can be collected twice or beyond what was asked for.</p>
+<h2>How it works</h2>
+<div class="flow"><div>Write request<small>Lab User</small></div><div>Submit<small>Lab User</small></div><div>Collect samples<small>Lab Manager</small></div><div>Mark completed<small>Lab User or Manager</small></div></div>
+<ol>
+<li>A lab user opens a new <b>Lab Request</b>, writes a title and the items needed, and saves it. It can still be changed.</li>
+<li>The user submits it. From now on the content is fixed.</li>
+<li>The lab manager clicks <b>Create &gt; Sample Collection</b>. The form is already filled with what is still missing. If only a part is there, the quantity is lowered.</li>
+<li>The request shows <i>Partly Collected</i> or <i>Fully Collected</i>, with the percentage.</li>
+<li><b>Mark Completed</b> closes the request.</li>
+</ol>
+<h2>Who does what</h2>
+<table><thead><tr><th>Role</th><th>Lab Request</th><th>Sample Collection</th></tr></thead><tbody>
+<tr><td>Lab User</td><td>Create, change and submit. Sees only their own requests</td><td>No access</td></tr>
+<tr><td>Lab Manager</td><td>Everything, for all requests, including cancel and delete</td><td>Everything</td></tr>
+<tr><td>System Manager</td><td>Everything</td><td>Everything</td></tr>
+</tbody></table>
+<h2>The documents</h2>
+<h3>Lab Request</h3>
+<p>The order to the lab. Its number starts with LAB and the year.</p>
+<table><thead><tr><th>Field</th><th>Meaning</th><th>Required</th></tr></thead><tbody>
+<tr><td>Title</td><td>What the test is for</td><td>Yes</td></tr>
+<tr><td>Posting Date</td><td>Date of the request, filled with today</td><td>Yes</td></tr>
+<tr><td>Priority</td><td>Low, Medium or High. Medium if nothing is chosen</td><td>No</td></tr>
+<tr><td>Items</td><td>Each item with its quantity and price</td><td>Yes, at least one</td></tr>
+<tr><td>Total, % Collected</td><td>Worked out by the system</td><td>Automatic</td></tr>
+</tbody></table>
+<h3>Lab Sample Collection</h3>
+<p>One delivery of samples for one request. A request can have several until everything is there.</p>
+<table><thead><tr><th>Field</th><th>Meaning</th><th>Required</th></tr></thead><tbody>
+<tr><td>Lab Request</td><td>The request the samples belong to. It must be submitted</td><td>Yes</td></tr>
+<tr><td>Posting Date</td><td>Date of collection</td><td>Yes</td></tr>
+<tr><td>Items</td><td>What was collected, and how many</td><td>Yes</td></tr>
+</tbody></table>
+<h2>What the system does by itself</h2>
+<ul>
+<li>Works out amounts and the total. Values changed in the browser are ignored.</li>
+<li>Refuses quantities of zero or less, and negative prices.</li>
+<li>Refuses to collect more than was requested.</li>
+<li>Updates the percentage when a collection is submitted, and takes it back when it is cancelled.</li>
+</ul>
+<h2>Reports</h2>
+<p><b>Lab Request Summary</b> shows the number of requests and their total for each status, for a chosen period.</p>
+<h2>Good to know</h2>
+<div class="warn">A submitted request cannot be changed. The lab manager can cancel it, but only after its sample collections are cancelled.</div>
