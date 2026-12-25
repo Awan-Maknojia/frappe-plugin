@@ -1,6 +1,7 @@
 ---
 name: frappe-user-guide
 description: Write a simple step-by-step guide with real screenshots for the people who use a Frappe / ERPNext site - client staff, sales, HR, store, accounts. Does the task in a real browser and makes one HTML file and a PDF, in the language the user wants. Use when the user says "user guide", "user manual", "training document", "how-to for staff", "document this feature for the client". v15 and v16.
+license: MIT
 ---
 
 # User guides for the people who do the work
@@ -46,6 +47,7 @@ For another language, write all texts in it, set `lang`, `labels` (`step`, `tip`
 
 ## 5. Make it
 
+    nvm use 24                     # needs Node 20 or newer, also on a v15 bench
     npm i playwright-core          # in a scratch folder, never in the bench
     FRAPPE_PASSWORD=... node <this skill>/scripts/make_guide.mjs --modules <scratch>/node_modules \
       --url http://127.0.0.1:PORT --site SITE --user PERSON --guide guide.json --out FOLDER
