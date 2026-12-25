@@ -1,6 +1,7 @@
 ---
 name: install-frappe
 description: Install Frappe Framework v15 or v16 on Ubuntu or Debian - system dependencies, bench and a first site. Asks V15 or V16 first, installs only what is missing, then has the user enter the database root and Administrator passwords at hidden terminal prompts. Use when the user says "install frappe", "setup frappe", "install frappe dependencies", "install bench", or wants a machine made ready for Frappe v15 or v16.
+license: MIT
 ---
 
 # Install Frappe
