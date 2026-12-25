@@ -78,14 +78,18 @@ class Scan(ast.NodeVisitor):
 		calls = [dotted(n.func) for n in ast.walk(node) if isinstance(n, ast.Call)]
 		last = {c.split(".")[-1] for c in calls}
 		skip = any(isinstance(n, ast.keyword) and n.arg == "ignore_permissions" and getattr(n.value, "value", 1) for n in ast.walk(node))
-		skip = skip or any(isinstance(n, ast.Attribute) and n.attr == "ignore_permissions" and isinstance(n.ctx, ast.Store) for n in ast.walk(node))
+		# only doc.flags.ignore_permissions works; doc.ignore_permissions = True does nothing
+		skip = skip or any(isinstance(n, ast.Attribute) and n.attr == "ignore_permissions" and isinstance(n.ctx, ast.Store) and dotted(n).endswith("flags.ignore_permissions") for n in ast.walk(node))
 		writes = bool(last & WRITES)
 		raw = {"get_all", "get_value", "sql", "get_doc", "get_cached_doc", "get_cached_value"} & last or any("qb." in c for c in calls)
 		checked = bool(last & CHECKS) or "session" in ast.dump(node)
 		checked = checked or any(re.search(r"permission|permitted|access|guard|authori[sz]e|allowed", c) for c in last)
 		method = bool(node.args.args) and node.args.args[0].arg == "self"
 		who = "everyone who can read the document" if method else "any logged-in user, also a customer on the portal,"
-		if guest and (skip or writes):
+		direct = bool(last & {"set_value", "db_set", "set_single_value"})  # these never check permissions
+		if guest and writes and not (skip or direct):
+			self.add("MEDIUM", node, f"{node.name}: open to everybody without login and tries to change data; Frappe checks the role, confirm it")
+		elif guest and (skip or writes):
 			self.add("HIGH", node, f"{node.name}: open to everybody without login and " + ("skips permissions" if skip else "changes data"))
 		elif guest and raw:
 			self.add("MEDIUM", node, f"{node.name}: open to everybody without login and reads the database; what can a stranger see?")

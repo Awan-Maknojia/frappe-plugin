@@ -1,6 +1,6 @@
 {
   "name": "frappe-plugin",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Install, build, test, secure, speed up, back up, update, fix and document Frappe / ERPNext on v15 and v16",
   "keywords": [
     "frappe",
