@@ -1,0 +1,14 @@
+{
+	"doctype": "Lab Request",
+	"roles": ["Lab User"],
+	"create": {
+		"title": "{run} user {n}",
+		"items": [{"item_name": "Sample", "qty": 2, "rate": 5}]
+	},
+	"update": {"title": "{run} user {n} updated"},
+	"text_field": "title",
+	"expect": {"total": 10, "status": "Draft"},
+	"private": true,
+	"submit": true,
+	"once_method": "mark_completed"
+}

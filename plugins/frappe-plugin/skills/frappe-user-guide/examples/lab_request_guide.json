@@ -1,0 +1,17 @@
+{
+	"title": "How to ask for a lab test",
+	"intro": "For ward staff. You need about two minutes.",
+	"steps": [
+		{ "list": "Lab Request", "mark": "Add Lab Request", "part": "Make the request", "say": "Open **Lab Request**. You see your own requests. Click **Add Lab Request**." },
+		{ "new": "Lab Request", "say": "An empty form opens. Fields with a red star must be filled in.", "picture": false },
+		{ "fill": { "title": "Blood test for ward 3" }, "say": "In **Title**, write what the test is for." },
+		{ "row": "items", "values": { "item_name": "Blood tube", "qty": "3", "rate": "10.5" }, "say": "In **Items**, write each thing you need, how many, and the price.", "tip": "The amount and total are worked out for you." },
+		{ "save": true, "part": "Send it", "say": "Click **Save**. You can still change everything after this." },
+		{ "submit": true, "say": "Check the form, then click **Submit** and **Yes**. The lab can now see it.", "tip": "After Submit you cannot change it any more." },
+		{ "look": "collection_status", "say": "**Collection Status** shows how far the lab is." }
+	],
+	"problems": [
+		["It says a field is missing", "Fill in the field with the red star, then save again."],
+		["I made a mistake after Submit", "Ask your lab manager to cancel the request, then make a new one."]
+	]
+}

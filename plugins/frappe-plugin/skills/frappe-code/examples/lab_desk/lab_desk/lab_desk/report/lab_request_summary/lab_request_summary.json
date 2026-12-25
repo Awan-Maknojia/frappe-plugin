@@ -1,0 +1,22 @@
+{
+ "add_total_row": 1,
+ "creation": "2026-12-25 09:00:00",
+ "docstatus": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-25 09:00:00",
+ "module": "Lab Desk",
+ "name": "Lab Request Summary",
+ "owner": "Administrator",
+ "ref_doctype": "Lab Request",
+ "report_name": "Lab Request Summary",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "Lab Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}

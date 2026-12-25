@@ -1,0 +1,27 @@
+{
+	"pages": ["List/Lab Sample Collection"],
+	"steps": [
+		{ "open": "Lab Request", "latest": true },
+		{ "expect": { "collection_status": "Not Collected", "per_collected": 0 } },
+		{ "click": "Create > Sample Collection" },
+		{ "expect": { "doctype": "Lab Sample Collection", "items.0.qty": 3, "items.1.qty": 1 } },
+		{ "cell": "items", "index": 0, "values": { "qty": "5" } },
+		{ "save": true },
+		{ "submit": true, "expect_error": "Cannot collect" },
+		{ "cell": "items", "index": 0, "values": { "qty": "1" } },
+		{ "save": true },
+		{ "shot": "collection-draft" },
+		{ "submit": true },
+		{ "expect": { "docstatus": 1 } },
+		{ "open": "Lab Request", "latest": true },
+		{ "expect": { "collection_status": "Partly Collected", "per_collected": 50 } },
+		{ "shot": "request-partly-collected" },
+		{ "plus": "Lab Sample Collection" },
+		{ "expect": { "items.0.qty": 2 } },
+		{ "save": true },
+		{ "submit": true },
+		{ "open": "Lab Request", "latest": true },
+		{ "expect": { "collection_status": "Fully Collected", "per_collected": 100 } },
+		{ "absent": "Create > Sample Collection" }
+	]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "frappe-plugin",
+  "version": "1.0.1",
+  "description": "Install, build, test, back up, update, fix and document Frappe / ERPNext on v15 and v16",
+  "keywords": [
+    "frappe",
+    "erpnext",
+    "hrms",
+    "bench"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Awan-Maknojia"
+  }
+}

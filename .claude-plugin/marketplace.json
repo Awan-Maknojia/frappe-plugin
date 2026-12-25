@@ -1,0 +1,14 @@
+{
+  "name": "frappe-tools",
+  "owner": {
+    "name": "Awan-Maknojia"
+  },
+  "description": "Skills for working with Frappe and ERPNext",
+  "plugins": [
+    {
+      "name": "frappe-plugin",
+      "source": "./plugins/frappe-plugin",
+      "description": "Install, build, test, back up, update, fix and document Frappe / ERPNext on v15 and v16"
+    }
+  ]
+}

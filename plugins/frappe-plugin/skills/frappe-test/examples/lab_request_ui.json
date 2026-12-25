@@ -1,0 +1,18 @@
+{
+	"pages": ["List/Lab Request"],
+	"form": "Lab Request",
+	"steps": [
+		{ "save": true, "expect_error": "Title" },
+		{ "fill": "title", "value": "Typed by a person" },
+		{ "row": "items", "values": { "item_name": "Sample", "qty": "3", "rate": "10.5" } },
+		{ "row": "items", "values": { "item_name": "Second", "qty": "2", "rate": "4" } },
+		{ "expect": { "total": 39.5 } },
+		{ "save": true },
+		{ "expect": { "status": "Draft", "total": 39.5 } },
+		{ "shot": "saved" },
+		{ "submit": true },
+		{ "expect": { "status": "Submitted" } },
+		{ "click": "Mark Completed" },
+		{ "expect": { "status": "Completed" } }
+	]
+}
