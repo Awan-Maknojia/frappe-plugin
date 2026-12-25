@@ -1,6 +1,7 @@
 ---
 name: frappe-test
 description: Test a Frappe / ERPNext feature the way the person who will use it does - unit and permission tests per role, then a real browser that logs in, types, saves, submits and takes screenshots on desktop and phone. Use after writing or changing Frappe code, when asked to test, verify or make a screen look right, or before calling a feature finished. v15 and v16.
+license: MIT
 ---
 
 # Testing Frappe like the person who will use it
@@ -43,6 +44,7 @@ Rules: call `super().setUpClass()`; go back to Administrator with `self.addClean
 
 `scripts/ui_check.mjs` drives Chrome. Copy `examples/lab_request_ui.json` and describe the person's task. Steps: `fill`, `row`, `save`, `submit`, `click` (a visible page button, or `"Create > Sales Invoice"` for a menu), `absent` (a button this person must not have), `open` (an existing document), `plus` (the "+" under Connections), `cell` (change an existing row), `expect` (values on the form, `items.0.qty` for a row), `shot`; leave out `form` to start with `open`. `examples/lab_sample_collection_ui.json` follows one document into the next, as a second person; add `expect_error` when the step must be refused.
 
+    nvm use 24                     # needs Node 20 or newer, also on a v15 bench
     npm i playwright-core          # in a scratch folder, never in the bench
     FRAPPE_PASSWORD=... node <this skill>/scripts/ui_check.mjs --modules <scratch>/node_modules \
       --url http://127.0.0.1:<port> --site <name>.test --user <person> --scenario ui.json --out <scratch>/shots
