@@ -1,6 +1,7 @@
 ---
 name: frappe-update
 description: Update a Frappe / ERPNext bench safely within its version (v15 stays v15, v16 stays v16) - check for blockers, back up every site, show what will change, update, verify, and roll back if it fails. Use when the user says "update bench", "bench update", "update erpnext", "get the latest version", "update failed", or when sites are stuck in maintenance mode after an update. Not for moving from v15 to v16.
+license: MIT
 ---
 
 # Update a bench safely
